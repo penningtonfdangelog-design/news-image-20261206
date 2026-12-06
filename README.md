@@ -2,41 +2,70 @@
 [![rank](https://make.fun/badge/news-image-20261206/penningtonfdangelog-design/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
 [![reward](https://make.fun/badge/news-image-20261206/penningtonfdangelog-design/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
 
-# Sum up 6 December's world news in one image
+# One front page for Sunday, 6 December 2026
 
-One newspaper front page summing up Sunday 6 December 2026 in six
-stories, built for [make.fun's "Sum up 6 December's world news in one
-image" bounty](https://make.fun/bounty/news-image-20261206)
-($100 total prize, $20 for 1st place).
+This entry answers make.fun's bounty
+["Sum up 6 December's world news in one image"](https://make.fun/bounty/news-image-20261206)
+($100 prize pool, $20 to the winner). The whole day is squeezed into a
+single broadsheet-style front page, `news.jpg` (1024×1024), with six
+stories picked from the morning's reporting.
 
-## The six stories
+## What's on the page
 
-| Story | What happened |
-| --- | --- |
-| Hasan executed by firing squad | Nidal Hasan, who killed 13 people at Fort Hood in 2009, was executed in Texas on Saturday 5 December — the first U.S. military firing-squad execution since World War II (CNN, USA Today, 5 December 2026) |
-| Mine siege ends: eight hostages dead | Pakistan said the Reko Diq rescue in Balochistan ended on Saturday night with eight hostages killed, including an Australian and two South Africans, all seven attackers dead and over 1,000 workers evacuated (The News, BBC reporting, 5–6 December 2026) |
-| Tianwen-2 grabs asteroid samples | China's Tianwen-2 collected its first samples from the tiny near-Earth asteroid Kamoalewa on 5 December, making China the third country to sample an asteroid after Japan and the United States (CNSA via SpaceNews, 5 December 2026) |
-| Russian strikes kill 12 across Ukraine | Missiles targeted Kyiv and the Kaniv dam on the Dnipro as attacks killed at least 12 people on Saturday; Ukraine said all 25 cruise missiles were shot down (Reuters, 5 December 2026) |
-| Tunnel fire kills 26 in Fujian | A truck tyre fire filled the 2.4 km Jikeng Tunnel with smoke late on Friday, killing 26 people, most of them on a bus behind the lorry; the driver was detained (Reuters and Xinhua via CCTV, 5 December 2026) |
-| Ghana, South Africa near World Cup | Ghana beat Papua New Guinea 7–0 and South Africa beat Uzbekistan 3–0 in the inter-confederation playoffs in Morocco on Saturday, moving a step closer to the 2027 Women's World Cup (Reuters, 5 December 2026) |
+1. **Hasan executed by firing squad** — Nidal Hasan, the army
+   psychiatrist who murdered 13 people at Fort Hood in 2009, was put to
+   death in Texas on Saturday 5 December. It was the first firing-squad
+   execution carried out by the U.S. military since the Second World
+   War. (CNN and USA Today, 5 December 2026)
+2. **Mine siege ends: eight hostages dead** — Pakistani officials said
+   the rescue operation at the Reko Diq mine in Balochistan finished on
+   Saturday night: eight hostages were killed, among them an Australian
+   and two South Africans, all seven attackers died, and more than a
+   thousand workers were brought out. (The News, with BBC reporting,
+   5–6 December 2026)
+3. **Tianwen-2 grabs asteroid samples** — China's Tianwen-2 probe
+   collected its first material from Kamoalewa, a tiny near-Earth
+   asteroid, on 5 December. Only Japan and the United States had
+   sampled an asteroid before. (CNSA, via SpaceNews, 5 December 2026)
+4. **Russian strikes kill 12 across Ukraine** — Saturday's missile
+   attacks aimed at Kyiv and at the Kaniv dam on the Dnipro river and
+   left at least 12 people dead; Kyiv said its defences brought down
+   all 25 cruise missiles. (Reuters, 5 December 2026)
+5. **Tunnel fire kills 26 in Fujian** — Late on Friday a truck tyre
+   caught fire inside the 2.4 km Jikeng Tunnel and smoke filled the
+   bore, killing 26 people, most of them passengers on a bus trapped
+   behind the lorry. The driver was detained. (Reuters, and Xinhua via
+   CCTV, 5 December 2026)
+6. **Ghana, South Africa near World Cup** — In Saturday's
+   inter-confederation playoffs in Morocco, Ghana thrashed Papua New
+   Guinea 7–0 while South Africa saw off Uzbekistan 3–0, putting both
+   sides one step from the 2027 Women's World Cup. (Reuters,
+   5 December 2026)
 
-Sources checked on the morning of 6 December 2026 (CST): CNN,
-USA Today, Reuters, Xinhua/CCTV, SpaceNews reporting CNSA, and
-The News / BBC reporting on the Reko Diq operation.
+The reporting above was gathered and cross-checked on the morning of
+6 December 2026 (China Standard Time), drawing on CNN, USA Today,
+Reuters, Xinhua/CCTV, SpaceNews reporting CNSA's announcement, and
+The News / BBC coverage of the Reko Diq rescue.
 
-## Run it
+## How to run it
 
 ```sh
 node main.ts
 ```
 
-`main.ts` (Node 22, standard library only) validates `news.jpg`
-(1024×1024 JPEG, about 282 KB: SOI/EOI markers, size and dimensions)
-and copies it to `/output/entry.png`, byte for byte, mode 0644. Set
-`MAKEFUN_OUTPUT_DIR` to write elsewhere for a local test:
+That is all. `main.ts` needs nothing beyond Node 22's standard
+library: it locates `news.jpg` beside itself (so the working directory
+does not matter), confirms the file is a well-formed 1024×1024 JPEG —
+start/end markers, a plausible file size, and the dimensions read from
+the frame header — then writes a byte-identical copy to
+`/output/entry.png` with mode 0644 and reads it back to prove the copy
+matches. Any failed check exits non-zero with the reason on stderr.
+
+For a local trial, point the output somewhere writable:
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+MAKEFUN_OUTPUT_DIR=./out node main.ts
 ```
 
-Running it twice produces byte-identical output.
+The output directory is created if it does not exist yet, and repeated
+runs produce exactly the same bytes every time.
